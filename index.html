@@ -1,311 +1,563 @@
 
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>URBAN STORE | Ropa</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<style>
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
+  <title>FÚTBOL STORE</title>
 
-body {
-  font-family: Arial, sans-serif;
-  background: #f5f5f5;
-  color: #171717;
-}
+  <!-- DISEÑO DE LA PAGINA -->
+  <style>
 
-header {
-  background: #111;
-  color: white;
-  padding: 25px 15px;
-  text-align: center;
-}
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
 
-header h1 {
-  font-size: 32px;
-  letter-spacing: 5px;
-}
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f4;
+      color: #171717;
+    }
 
-header p {
-  color: #aaa;
-  margin-top: 8px;
-}
+    /* ENCABEZADO */
 
-.hero {
-  background: #202020;
-  color: white;
-  text-align: center;
-  padding: 90px 20px;
-}
+    header {
+      background: #111;
+      color: white;
+      padding: 25px;
+      text-align: center;
+    }
 
-.hero h2 {
-  font-size: 42px;
-  margin-bottom: 15px;
-}
+    header h1 {
+      font-size: 32px;
+      letter-spacing: 4px;
+    }
 
-.hero span {
-  color: #bbb;
-}
+    header p {
+      color: #aaa;
+      margin-top: 8px;
+    }
 
-.hero p {
-  color: #ccc;
-  margin-bottom: 25px;
-}
+    nav {
+      background: #222;
+      padding: 14px;
+      text-align: center;
+    }
 
-.hero a {
-  background: white;
-  color: black;
-  padding: 14px 25px;
-  text-decoration: none;
-  font-weight: bold;
-  border-radius: 5px;
-}
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin: 0 15px;
+      font-size: 14px;
+    }
 
-.contenedor {
-  max-width: 1150px;
-  margin: auto;
-  padding: 45px 20px;
-}
+    nav a:hover {
+      color: #aaa;
+    }
 
-.contenedor h2 {
-  text-align: center;
-  font-size: 28px;
-  margin-bottom: 25px;
-}
+    /* PORTADA */
 
-.filtros {
-  display: flex;
-  justify-content: center;
-  gap: 12px;
-  margin-bottom: 30px;
-  flex-wrap: wrap;
-}
+    .portada {
+      background: #1c1c1c;
+      color: white;
+      text-align: center;
+      padding: 85px 20px;
+    }
 
-.filtros button {
-  padding: 12px 23px;
-  border: 1px solid #222;
-  background: white;
-  cursor: pointer;
-  border-radius: 5px;
-}
+    .portada h2 {
+      font-size: 42px;
+      margin-bottom: 15px;
+    }
 
-.filtros button:hover,
-.filtros button.activo {
-  background: #111;
-  color: white;
-}
+    .portada p {
+      color: #ccc;
+      font-size: 17px;
+    }
 
-.productos {
-  display: grid;
-  grid-template-columns:
-    repeat(auto-fit, minmax(220px, 1fr));
-  gap: 25px;
-}
+    /* CATALOGO */
 
-.producto {
-  background: white;
-  border-radius: 8px;
-  overflow: hidden;
-  box-shadow: 0 3px 12px #00000012;
-}
+    .catalogo {
+      max-width: 1150px;
+      margin: auto;
+      padding: 45px 20px;
+    }
 
-.producto img {
-  width: 100%;
-  height: 270px;
-  object-fit: cover;
-  display: block;
-}
+    .catalogo h2 {
+      text-align: center;
+      font-size: 30px;
+      margin-bottom: 25px;
+    }
 
-.info {
-  padding: 18px;
-}
+    /* BUSCADOR */
 
-.info h3 {
-  font-size: 19px;
-  margin-bottom: 8px;
-}
+    .buscador {
+      display: block;
+      width: 100%;
+      max-width: 450px;
+      margin: 0 auto 25px;
+      padding: 14px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 16px;
+    }
 
-.precio {
-  font-size: 20px;
-  font-weight: bold;
-  margin: 12px 0;
-}
+    /* FILTROS */
 
-.info a {
-  display: block;
-  background: #111;
-  color: white;
-  text-align: center;
-  padding: 12px;
-  text-decoration: none;
-  border-radius: 5px;
-}
+    .filtros {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 30px;
+    }
 
-.info a:hover {
-  background: #444;
-}
+    .filtros button {
+      background: white;
+      border: 1px solid #222;
+      padding: 11px 20px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 14px;
+    }
 
-footer {
-  background: #111;
-  color: white;
-  text-align: center;
-  padding: 30px;
-  margin-top: 40px;
-}
+    .filtros button.activo,
+    .filtros button:hover {
+      background: #111;
+      color: white;
+    }
 
-footer p {
-  color: #aaa;
-  margin-top: 10px;
-}
-</style>
+    /* TARJETAS */
+
+    .productos {
+      display: grid;
+      grid-template-columns:
+        repeat(auto-fit, minmax(230px, 1fr));
+      gap: 25px;
+    }
+
+    .camiseta {
+      background: white;
+      border-radius: 9px;
+      overflow: hidden;
+      box-shadow: 0 3px 12px #00000015;
+      transition: 0.3s;
+    }
+
+    .camiseta:hover {
+      transform: translateY(-5px);
+    }
+
+    .camiseta img {
+      width: 100%;
+      height: 290px;
+      object-fit: contain;
+      background: white;
+      padding: 10px;
+    }
+
+    .informacion {
+      padding: 18px;
+    }
+
+    .categoria {
+      color: #777;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .informacion h3 {
+      font-size: 19px;
+      margin: 10px 0;
+    }
+
+    .informacion p {
+      color: #555;
+      font-size: 14px;
+      margin-bottom: 12px;
+    }
+
+    .boton-detalle {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      background: #111;
+      color: white;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    .boton-detalle:hover {
+      background: #444;
+    }
+
+    .detalle {
+      background: #f0f0f0;
+      padding: 13px;
+      margin-top: 12px;
+      border-radius: 5px;
+      line-height: 1.5;
+    }
+
+    .detalle p {
+      margin-bottom: 5px;
+    }
+
+    .sin-resultados {
+      text-align: center;
+      grid-column: 1 / -1;
+      padding: 30px;
+      color: #666;
+    }
+
+    /* PIE DE PAGINA */
+
+    footer {
+      background: #111;
+      color: white;
+      padding: 30px;
+      text-align: center;
+      margin-top: 40px;
+    }
+
+    footer p {
+      color: #aaa;
+      margin-top: 10px;
+    }
+
+  </style>
+
 </head>
 
 <body>
 
-<header>
-  <h1>URBAN STORE</h1>
-  <p>Tu estilo, tu identidad.</p>
-</header>
+  <!-- ENCABEZADO -->
 
-<section class="hero">
-  <h2>VESTÍ TU <span>ESTILO.</span></h2>
-  <p>Camperas y remeras para todos los días.</p>
-  <a href="#catalogo">VER COLECCIÓN</a>
-</section>
+  <header>
+    <h1>FÚTBOL STORE</h1>
+    <p>Un espacio para los amantes del fútbol</p>
+  </header>
 
-<section class="contenedor" id="catalogo">
+  <!-- MENU -->
 
-  <h2>NUESTRA COLECCIÓN</h2>
+  <nav>
+    <a href="#inicio">Inicio</a>
+    <a href="#catalogo">Camisetas</a>
+    <a href="#sobre">Sobre nosotros</a>
+  </nav>
 
-  <div class="filtros">
-    <button class="activo" onclick="filtrar('todos',this)">
-      Todos
-    </button>
-    <button onclick="filtrar('campera',this)">
-      Camperas
-    </button>
-    <button onclick="filtrar('remera',this)">
-      Remeras
-    </button>
-  </div>
+  <!-- PORTADA -->
 
-  <div class="productos" id="productos"></div>
+  <section class="portada" id="inicio">
 
-</section>
+    <h2>LA PASIÓN SE LLEVA PUESTA</h2>
 
-<footer>
-  <h2>URBAN STORE</h2>
-  <p>Gracias por elegirnos.</p>
-  <p>© 2026 - Todos los derechos reservados.</p>
-</footer>
+    <p>
+      Descubrí camisetas de clubes, selecciones
+      y modelos históricos.
+    </p>
 
-<script>
+  </section>
 
-const articulos = [
+  <!-- CATALOGO -->
 
-{
- nombre: "Campera Urbana",
- tipo: "campera",
- precio: "$45.000",
- imagen: "https://images.unsplash.com/photo-1551028719-00167b16eac5?w=600",
-},
+  <section class="catalogo" id="catalogo">
 
-{
- nombre: "Campera Clásica",
- tipo: "campera",
- precio: "$50.000",
- imagen: "https://images.unsplash.com/photo-1544923246-77307dd654cb?w=600",
-},
+    <h2>NUESTRAS CAMISETAS</h2>
 
-{
- nombre: "Campera Moderna",
- tipo: "campera",
- precio: "$55.000",
- imagen: "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=600",
-},
+    <input
+      type="text"
+      class="buscador"
+      id="buscar"
+      placeholder="Buscar equipo o camiseta..."
+    >
 
-{
- nombre: "Remera Oversize",
- tipo: "remera",
- precio: "$20.000",
- imagen: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=600",
-},
+    <!-- FILTROS -->
 
-{
- nombre: "Remera Básica",
- tipo: "remera",
- precio: "$15.000",
- imagen: "https://images.unsplash.com/photo-1503341504253-dff4815485f1?w=600",
-},
+    <div class="filtros">
 
-{
- nombre: "Remera Urbana",
- tipo: "remera",
- precio: "$22.000",
- imagen: "https://images.unsplash.com/photo-1523398002811-999ca8dec234?w=600",
-}
+      <button class="activo" data-filtro="Todas">
+        Todas
+      </button>
 
-];
+      <button data-filtro="Selecciones">
+        Selecciones
+      </button>
 
-const contenedor = document.getElementById("productos");
+      <button data-filtro="Clubes">
+        Clubes
+      </button>
 
-function mostrar(datos) {
-
- contenedor.innerHTML = "";
-
- datos.forEach(producto => {
-
-  contenedor.innerHTML += `
-   <div class="producto">
-
-    <img src="${producto.imagen}"
-         alt="${producto.nombre}">
-
-    <div class="info">
-
-     <h3>${producto.nombre}</h3>
-
-     <p>${producto.tipo.toUpperCase()}</p>
-
-     <div class="precio">${producto.precio}</div>
-
-     <a href="https://wa.me/5490000000000"
-        target="_blank">
-        CONSULTAR PRODUCTO
-     </a>
+      <button data-filtro="Retro">
+        Retro
+      </button>
 
     </div>
 
-   </div>
-  `;
+    <!-- AQUI APARECEN LOS PRODUCTOS -->
 
- });
+    <div class="productos" id="productos"></div>
 
-}
+  </section>
 
-function filtrar(tipo, boton) {
+  <!-- SOBRE NOSOTROS -->
 
- document.querySelectorAll(".filtros button")
- .forEach(b => b.classList.remove("activo"));
+  <section class="catalogo" id="sobre">
 
- boton.classList.add("activo");
+    <h2>SOBRE FÚTBOL STORE</h2>
 
- if(tipo === "todos") {
-  mostrar(articulos);
- } else {
-  mostrar(articulos.filter(p => p.tipo === tipo));
- }
+    <p style="text-align:center; line-height:1.7;">
+      Somos un espacio dedicado a mostrar la historia,
+      los diseños y los colores de las camisetas de fútbol
+      de diferentes clubes y selecciones del mundo.
+    </p>
 
-}
+  </section>
 
-mostrar(articulos);
+  <!-- PIE DE PAGINA -->
 
-</script>
+  <footer>
+
+    <h2>FÚTBOL STORE</h2>
+
+    <p>La pasión por el fútbol, en una camiseta.</p>
+
+    <p>Proyecto escolar - 2026</p>
+
+  </footer>
+
+
+  <!-- JAVASCRIPT -->
+
+  <script>
+
+    // LISTA DE CAMISETAS
+
+    const camisetas = [
+
+      {
+        id: 1,
+        nombre: "Argentina 2022",
+        equipo: "Selección Argentina",
+        temporada: "Mundial Qatar 2022",
+        categoria: "Selecciones",
+        imagen: "https://soccershopusa.com/wp-content/uploads/2024/02/main.jpg",
+        descripcion: "Camiseta titular de Argentina utilizada en el Mundial de Qatar 2022.",
+        colores: "Celeste, blanco y negro."
+      },
+
+      {
+        id: 2,
+        nombre: "Brasil 2024",
+        equipo: "Selección de Brasil",
+        temporada: "2024",
+        categoria: "Selecciones",
+        imagen: "https://sc3.locondo.jp/contents/commodity_image/NI/NI1757EU60581_1_l.jpg",
+        descripcion: "Modelo titular de la selección brasileña.",
+        colores: "Amarillo y verde."
+      },
+
+      {
+        id: 3,
+        nombre: "River Plate 2024",
+        equipo: "Club Atlético River Plate",
+        temporada: "2024-2025",
+        categoria: "Clubes",
+        imagen: "https://www.subsidesports.com/media/catalog/product/cache/9ae63e6e5790295f1fa2045c7b626c80/f/d/fd2c57d6ca85562e8640f44416cc09691bfdb402a394f2ffc75721313d8f36c7.jpeg",
+        descripcion: "Camiseta titular de River Plate con su tradicional banda roja.",
+        colores: "Blanco y rojo."
+      },
+
+      {
+        id: 4,
+        nombre: "Real Madrid 2024",
+        equipo: "Real Madrid",
+        temporada: "2024-2025",
+        categoria: "Clubes",
+        imagen: "https://www.sportline.cr/media/catalog/product/i/u/iu5011_apparel-front-center-view.jpg",
+        descripcion: "Camiseta titular del club español para la temporada 2024-2025.",
+        colores: "Blanco y negro."
+      },
+
+      {
+        id: 5,
+        nombre: "Argentina Retro 1986",
+        equipo: "Selección Argentina",
+        temporada: "Mundial México 1986",
+        categoria: "Retro",
+        imagen: "https://acdn-us.mitiendanube.com/stores/003/391/782/products/camisa-argentina-1986-titular-home-i-masculino-retro-azul-branco-copa-do-mundo-maradona-burruchaga-valdano-frente-jpg-38c99bf2f725cc5c3417310967801113-1024-1024.webp",
+        descripcion: "Modelo clásico de la camiseta argentina del Mundial de 1986.",
+        colores: "Celeste y blanco."
+      },
+
+      {
+        id: 6,
+        nombre: "AC Milan Retro 2007",
+        equipo: "AC Milan",
+        temporada: "2007-2008",
+        categoria: "Retro",
+        imagen: "https://www.vintagefootballshirts.com/cdn/shop/files/2007-08-ac-milan-home-shirt-s-26753-1.jpg?v=1729961495&width=800",
+        descripcion: "Camiseta histórica del AC Milan con sus tradicionales franjas verticales.",
+        colores: "Rojo y negro."
+      }
+
+    ];
+
+
+    // ELEMENTOS DE LA PAGINA
+
+    const contenedor = document.getElementById("productos");
+
+    const buscador = document.getElementById("buscar");
+
+    let filtroActual = "Todas";
+
+
+    // MOSTRAR CAMISETAS
+
+    function mostrarCamisetas() {
+
+      const texto = buscador.value.toLowerCase();
+
+      const resultado = camisetas.filter(camiseta => {
+
+        const coincideCategoria =
+          filtroActual === "Todas" ||
+          camiseta.categoria === filtroActual;
+
+        const coincideTexto =
+          camiseta.nombre.toLowerCase().includes(texto) ||
+          camiseta.equipo.toLowerCase().includes(texto);
+
+        return coincideCategoria && coincideTexto;
+
+      });
+
+
+      contenedor.innerHTML = "";
+
+
+      if (resultado.length === 0) {
+
+        contenedor.innerHTML =
+          '<p class="sin-resultados">No se encontraron camisetas.</p>';
+
+        return;
+
+      }
+
+
+      resultado.forEach(camiseta => {
+
+        contenedor.innerHTML += `
+
+          <article class="camiseta">
+
+            <img
+              src="${camiseta.imagen}"
+              alt="${camiseta.nombre}"
+              loading="lazy"
+            >
+
+            <div class="informacion">
+
+              <span class="categoria">
+                ${camiseta.categoria}
+              </span>
+
+              <h3>${camiseta.nombre}</h3>
+
+              <p>${camiseta.equipo}</p>
+
+              <button
+                class="boton-detalle"
+                data-id="${camiseta.id}"
+              >
+                Ver información
+              </button>
+
+              <div
+                class="detalle"
+                id="detalle-${camiseta.id}"
+                hidden
+              >
+
+                <p><b>Temporada:</b> ${camiseta.temporada}</p>
+
+                <p><b>Descripción:</b> ${camiseta.descripcion}</p>
+
+                <p><b>Colores:</b> ${camiseta.colores}</p>
+
+              </div>
+
+            </div>
+
+          </article>
+
+        `;
+
+      });
+
+    }
+
+
+    // FUNCION DE LOS FILTROS
+
+    document.querySelectorAll(".filtros button")
+      .forEach(boton => {
+
+        boton.addEventListener("click", () => {
+
+          filtroActual = boton.dataset.filtro;
+
+          document.querySelectorAll(".filtros button")
+            .forEach(b => b.classList.remove("activo"));
+
+          boton.classList.add("activo");
+
+          mostrarCamisetas();
+
+        });
+
+      });
+
+
+    // ABRIR Y CERRAR INFORMACION
+
+    contenedor.addEventListener("click", evento => {
+
+      const boton = evento.target.closest(".boton-detalle");
+
+      if (!boton) return;
+
+      const id = boton.dataset.id;
+
+      const detalle = document.getElementById("detalle-" + id);
+
+      detalle.hidden = !detalle.hidden;
+
+      boton.textContent = detalle.hidden
+        ? "Ver información"
+        : "Ocultar información";
+
+    });
+
+
+    // BUSCADOR
+
+    buscador.addEventListener("input", mostrarCamisetas);
+
+
+    // INICIAR PAGINA
+
+    mostrarCamisetas();
+
+  </script>
 
 </body>
 </html>
