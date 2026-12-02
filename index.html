@@ -8,7 +8,6 @@
 
   <title>FÚTBOL STORE</title>
 
-  <!-- DISEÑO DE LA PAGINA -->
   <style>
 
     * {
@@ -89,6 +88,12 @@
     .catalogo h2 {
       text-align: center;
       font-size: 30px;
+      margin-bottom: 15px;
+    }
+
+    .subtitulo {
+      text-align: center;
+      color: #666;
       margin-bottom: 25px;
     }
 
@@ -205,7 +210,7 @@
     }
 
     .detalle p {
-      margin-bottom: 5px;
+      margin-bottom: 8px;
     }
 
     .sin-resultados {
@@ -213,6 +218,25 @@
       grid-column: 1 / -1;
       padding: 30px;
       color: #666;
+    }
+
+    /* SOBRE NOSOTROS */
+
+    .sobre {
+      background: white;
+      text-align: center;
+      padding: 45px 20px;
+    }
+
+    .sobre h2 {
+      margin-bottom: 15px;
+    }
+
+    .sobre p {
+      max-width: 700px;
+      margin: auto;
+      line-height: 1.7;
+      color: #555;
     }
 
     /* PIE DE PAGINA */
@@ -230,6 +254,24 @@
       margin-top: 10px;
     }
 
+    /* CELULARES */
+
+    @media (max-width: 600px) {
+
+      .portada h2 {
+        font-size: 30px;
+      }
+
+      header h1 {
+        font-size: 26px;
+      }
+
+      nav a {
+        margin: 0 7px;
+      }
+
+    }
+
   </style>
 
 </head>
@@ -239,17 +281,26 @@
   <!-- ENCABEZADO -->
 
   <header>
+
     <h1>FÚTBOL STORE</h1>
+
     <p>Un espacio para los amantes del fútbol</p>
+
   </header>
+
 
   <!-- MENU -->
 
   <nav>
+
     <a href="#inicio">Inicio</a>
+
     <a href="#catalogo">Camisetas</a>
+
     <a href="#sobre">Sobre nosotros</a>
+
   </nav>
+
 
   <!-- PORTADA -->
 
@@ -258,11 +309,12 @@
     <h2>LA PASIÓN SE LLEVA PUESTA</h2>
 
     <p>
-      Descubrí camisetas de clubes, selecciones
-      y modelos históricos.
+      Descubrí camisetas de clubes,
+      selecciones y momentos históricos.
     </p>
 
   </section>
+
 
   <!-- CATALOGO -->
 
@@ -270,12 +322,20 @@
 
     <h2>NUESTRAS CAMISETAS</h2>
 
+    <p class="subtitulo">
+      Conocé la historia detrás de cada camiseta.
+    </p>
+
+
+    <!-- BUSCADOR -->
+
     <input
       type="text"
       class="buscador"
       id="buscar"
       placeholder="Buscar equipo o camiseta..."
     >
+
 
     <!-- FILTROS -->
 
@@ -293,31 +353,31 @@
         Clubes
       </button>
 
-      <button data-filtro="Retro">
-        Retro
-      </button>
-
     </div>
 
-    <!-- AQUI APARECEN LOS PRODUCTOS -->
+
+    <!-- CAMISETAS -->
 
     <div class="productos" id="productos"></div>
 
   </section>
 
+
   <!-- SOBRE NOSOTROS -->
 
-  <section class="catalogo" id="sobre">
+  <section class="sobre" id="sobre">
 
     <h2>SOBRE FÚTBOL STORE</h2>
 
-    <p style="text-align:center; line-height:1.7;">
-      Somos un espacio dedicado a mostrar la historia,
-      los diseños y los colores de las camisetas de fútbol
-      de diferentes clubes y selecciones del mundo.
+    <p>
+      Somos un espacio dedicado a mostrar
+      la historia, los diseños y los colores
+      de las camisetas de fútbol de diferentes
+      clubes y selecciones del mundo.
     </p>
 
   </section>
+
 
   <!-- PIE DE PAGINA -->
 
@@ -336,76 +396,88 @@
 
   <script>
 
+
     // LISTA DE CAMISETAS
 
     const camisetas = [
 
       {
         id: 1,
-        nombre: "Argentina 2022",
-        equipo: "Selección Argentina",
-        temporada: "Mundial Qatar 2022",
-        categoria: "Selecciones",
-        imagen: "https://soccershopusa.com/wp-content/uploads/2024/02/main.jpg",
-        descripcion: "Camiseta titular de Argentina utilizada en el Mundial de Qatar 2022.",
-        colores: "Celeste, blanco y negro."
+
+        nombre: "River Plate 2018",
+
+        equipo: "Club Atlético River Plate",
+
+        temporada: "2018",
+
+        categoria: "Clubes",
+
+        imagen: "RIVER2018.jpg",
+
+        descripcion:
+        "River Plate se consagró campeón de la Copa Libertadores 2018 tras vencer a Boca Juniors 3-1 en la final disputada en Madrid.",
+
+        colores: "Blanco y rojo."
       },
+
 
       {
         id: 2,
-        nombre: "Brasil 2024",
-        equipo: "Selección de Brasil",
-        temporada: "2024",
-        categoria: "Selecciones",
-        imagen: "https://sc3.locondo.jp/contents/commodity_image/NI/NI1757EU60581_1_l.jpg",
-        descripcion: "Modelo titular de la selección brasileña.",
-        colores: "Amarillo y verde."
+
+        nombre: "Barcelona 2015",
+
+        equipo: "FC Barcelona",
+
+        temporada: "2014-2015",
+
+        categoria: "Clubes",
+
+        imagen: "BARCELONA2015.jpg",
+
+        descripcion:
+        "Barcelona venció 3-1 a Juventus en la final de Berlín y consiguió su quinta Champions League.",
+
+        colores: "Azul y grana."
       },
 
+
       {
-       {
-  id: 3,
-  nombre: "River Plate 2018",
-  equipo: "Club Atlético River Plate",
-  temporada: "2018",
-  categoria: "Clubes",
-  imagen: "RIVER2018.jpg",
-  descripcion: "Camiseta de River Plate de la temporada 2018.",
-  colores: "Blanco y rojo."
-},
+        id: 3,
+
+        nombre: "Francia 2018",
+
+        equipo: "Selección de Francia",
+
+        temporada: "Mundial Rusia 2018",
+
+        categoria: "Selecciones",
+
+        imagen: "FRANCIA2018.jpg",
+
+        descripcion:
+        "Francia derrotó 4-2 a Croacia en la final y se consagró campeona del mundo en Rusia 2018.",
+
+        colores: "Azul, blanco y rojo."
       },
+
 
       {
         id: 4,
-        nombre: "Real Madrid 2024",
-        equipo: "Real Madrid",
-        temporada: "2024-2025",
-        categoria: "Clubes",
-        imagen: "https://www.sportline.cr/media/catalog/product/i/u/iu5011_apparel-front-center-view.jpg",
-        descripcion: "Camiseta titular del club español para la temporada 2024-2025.",
-        colores: "Blanco y negro."
-      },
 
-      {
-        id: 5,
-        nombre: "Argentina Retro 1986",
+        nombre: "Argentina 2022",
+
         equipo: "Selección Argentina",
-        temporada: "Mundial México 1986",
-        categoria: "Retro",
-        imagen: "https://acdn-us.mitiendanube.com/stores/003/391/782/products/camisa-argentina-1986-titular-home-i-masculino-retro-azul-branco-copa-do-mundo-maradona-burruchaga-valdano-frente-jpg-38c99bf2f725cc5c3417310967801113-1024-1024.webp",
-        descripcion: "Modelo clásico de la camiseta argentina del Mundial de 1986.",
-        colores: "Celeste y blanco."
-      },
 
-      {
-        id: 6,
-        nombre: "AC Milan Retro 2007",
-        equipo: "AC Milan",
-        temporada: "2007-2008",
-        categoria: "Retro",
-        imagen: "https://www.vintagefootballshirts.com/cdn/shop/files/2007-08-ac-milan-home-shirt-s-26753-1.jpg?v=1729961495&width=800",
-        descripcion: "Camiseta histórica del AC Milan con sus tradicionales franjas verticales.",
-        colores: "Rojo y negro."
+        temporada: "Mundial Qatar 2022",
+
+        categoria: "Selecciones",
+
+        imagen: "ARGENTINA2022.JPG",
+
+        descripcion:
+        "Argentina empató 3-3 con Francia en la final y ganó 4-2 en los penales, conquistando su tercera Copa del Mundo.",
+
+        colores: "Celeste, blanco y negro."
       }
 
     ];
@@ -413,9 +485,11 @@
 
     // ELEMENTOS DE LA PAGINA
 
-    const contenedor = document.getElementById("productos");
+    const contenedor =
+    document.getElementById("productos");
 
-    const buscador = document.getElementById("buscar");
+    const buscador =
+    document.getElementById("buscar");
 
     let filtroActual = "Todas";
 
@@ -424,7 +498,8 @@
 
     function mostrarCamisetas() {
 
-      const texto = buscador.value.toLowerCase();
+      const texto =
+      buscador.value.toLowerCase();
 
       const resultado = camisetas.filter(camiseta => {
 
@@ -489,11 +564,20 @@
                 hidden
               >
 
-                <p><b>Temporada:</b> ${camiseta.temporada}</p>
+                <p>
+                  <b>Temporada:</b>
+                  ${camiseta.temporada}
+                </p>
 
-                <p><b>Descripción:</b> ${camiseta.descripcion}</p>
+                <p>
+                  <b>Descripción:</b>
+                  ${camiseta.descripcion}
+                </p>
 
-                <p><b>Colores:</b> ${camiseta.colores}</p>
+                <p>
+                  <b>Colores:</b>
+                  ${camiseta.colores}
+                </p>
 
               </div>
 
@@ -508,7 +592,8 @@
     }
 
 
-    // FUNCION DE LOS FILTROS
+
+    // FILTROS
 
     document.querySelectorAll(".filtros button")
       .forEach(boton => {
@@ -529,17 +614,20 @@
       });
 
 
-    // ABRIR Y CERRAR INFORMACION
+
+    // MOSTRAR Y OCULTAR INFORMACION
 
     contenedor.addEventListener("click", evento => {
 
-      const boton = evento.target.closest(".boton-detalle");
+      const boton =
+      evento.target.closest(".boton-detalle");
 
       if (!boton) return;
 
       const id = boton.dataset.id;
 
-      const detalle = document.getElementById("detalle-" + id);
+      const detalle =
+      document.getElementById("detalle-" + id);
 
       detalle.hidden = !detalle.hidden;
 
@@ -550,16 +638,23 @@
     });
 
 
+
     // BUSCADOR
 
-    buscador.addEventListener("input", mostrarCamisetas);
+    buscador.addEventListener(
+      "input",
+      mostrarCamisetas
+    );
+
 
 
     // INICIAR PAGINA
 
     mostrarCamisetas();
 
+
   </script>
 
 </body>
+
 </html>
